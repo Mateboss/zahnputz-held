@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zahnputz-Held">
+<meta name="theme-color" content="#1e3a8a">
+<title>Zahnputz-Held</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Startbildschirm -->
+<section id="screen-home" class="screen active">
+  <header class="home-head">
+    <h1>Zahnputz-Held</h1>
+    <button id="btn-parents" class="icon-btn" aria-label="Elternbereich (lange drücken)">⚙️</button>
+  </header>
+  <p class="hint" id="parent-hint">Wer putzt jetzt?</p>
+  <div class="kid-buttons" id="kid-buttons"></div>
+  <p class="small-note" id="setup-note" hidden>Tipp für Eltern: Zahnrad lange drücken, um Namen einzutragen.</p>
+</section>
+
+<!-- Timer -->
+<section id="screen-timer" class="screen">
+  <div class="timer-top">
+    <button class="icon-btn" id="btn-timer-back" aria-label="Zurück">✖️</button>
+    <div class="timer-kid" id="timer-kid"></div>
+    <div class="icon-btn spacer"></div>
+  </div>
+  <div class="stage">
+    <svg id="ring" viewBox="0 0 300 300" aria-hidden="true">
+      <circle cx="150" cy="150" r="138" class="ring-bg"/>
+      <circle cx="150" cy="150" r="138" class="ring-fg" id="ring-fg"/>
+    </svg>
+    <div class="tooth-wrap" id="tooth-wrap">
+      <svg viewBox="0 0 200 220" id="tooth" aria-hidden="true">
+        <path class="tooth-body" d="M100 20 C70 0 20 8 20 62 C20 100 36 118 42 150 C48 184 54 208 70 208 C86 208 84 168 100 168 C116 168 114 208 130 208 C146 208 152 184 158 150 C164 118 180 100 180 62 C180 8 130 0 100 20 Z"/>
+        <ellipse cx="72" cy="80" rx="12" ry="15" class="eye"/>
+        <ellipse cx="128" cy="80" rx="12" ry="15" class="eye"/>
+        <circle cx="76" cy="75" r="4.5" fill="#fff"/>
+        <circle cx="132" cy="75" r="4.5" fill="#fff"/>
+        <ellipse cx="54" cy="108" rx="11" ry="7" class="cheek"/>
+        <ellipse cx="146" cy="108" rx="11" ry="7" class="cheek"/>
+        <path id="mouth" class="mouth" d="M78 112 Q100 122 122 112"/>
+        <g id="germs"></g>
+        <g id="sparkles"></g>
+      </svg>
+    </div>
+  </div>
+  <div class="mouth-map" id="mouth-map" aria-hidden="true">
+    <div class="q" data-q="0">⬆️</div><div class="q" data-q="1">⬆️</div>
+    <div class="q" data-q="2">⬇️</div><div class="q" data-q="3">⬇️</div>
+  </div>
+  <div class="timer-label" id="timer-label">Bereit?</div>
+  <div class="timer-controls">
+    <button class="big-btn go" id="btn-start">▶️ Los geht's!</button>
+    <button class="big-btn pause" id="btn-pause" hidden>⏸️ Pause</button>
+  </div>
+</section>
+
+<!-- Sticker aussuchen -->
+<section id="screen-reward" class="screen">
+  <h2 class="reward-title" id="reward-title">Super geputzt!</h2>
+  <p class="hint">Such dir einen Sticker aus:</p>
+  <div class="sticker-choice" id="sticker-choice"></div>
+  <div class="milestone" id="milestone" hidden></div>
+</section>
+
+<!-- Album -->
+<section id="screen-album" class="screen">
+  <div class="timer-top">
+    <button class="icon-btn" id="btn-album-back" aria-label="Zurück">🏠</button>
+    <div class="timer-kid" id="album-kid"></div>
+    <div class="icon-btn spacer"></div>
+  </div>
+  <div class="week" id="week"></div>
+  <div class="album-count" id="album-count"></div>
+  <div class="album" id="album"></div>
+  <button class="big-btn go" id="btn-album-brush">🪥 Zähne putzen</button>
+</section>
+
+<!-- Elternbereich -->
+<section id="screen-parents" class="screen">
+  <div class="timer-top">
+    <button class="icon-btn" id="btn-parents-back" aria-label="Zurück">🏠</button>
+    <div class="timer-kid">Elternbereich</div>
+    <div class="icon-btn spacer"></div>
+  </div>
+  <div id="parent-forms"></div>
+  <p class="small-note">Alles bleibt nur auf diesem Gerät gespeichert. Nichts wird ins Internet geschickt.</p>
+</section>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <p id="modal-text"></p>
+    <div class="modal-btns">
+      <button class="big-btn small" id="modal-no">Abbrechen</button>
+      <button class="big-btn small danger" id="modal-yes">Ja, löschen</button>
+    </div>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
